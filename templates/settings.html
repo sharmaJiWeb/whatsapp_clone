@@ -1,0 +1,88 @@
+<!-- templates/settings.html - Settings page -->
+{% extends "base.html" %}
+
+{% block title %}Settings - WhatsApp{% endblock %}
+
+{% block content %}
+<div class="settings-container">
+    <div class="settings-header">
+        <a href="{{ url_for('chats') }}" class="back-btn">←</a>
+        <h2>Settings</h2>
+    </div>
+
+    <div class="settings-profile">
+        <div class="avatar-large">
+            <div class="avatar-circle">{{ current_user[0] }}</div>
+        </div>
+        <h3>{{ current_user }}</h3>
+        <p class="profile-status">Available</p>
+    </div>
+
+    <div class="settings-list">
+        <div class="settings-item">
+            <div class="settings-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </div>
+            <div class="settings-info">
+                <h4>Account</h4>
+                <p>Privacy, security, change number</p>
+            </div>
+        </div>
+
+        <div class="settings-item">
+            <div class="settings-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+                </svg>
+            </div>
+            <div class="settings-info">
+                <h4>Chats</h4>
+                <p>Theme, wallpapers, chat history</p>
+            </div>
+        </div>
+
+        <div class="settings-item">
+            <div class="settings-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+                </svg>
+            </div>
+            <div class="settings-info">
+                <h4>Notifications</h4>
+                <p>Message, group & call tones</p>
+            </div>
+        </div>
+
+        <div class="settings-item">
+            <div class="settings-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                </svg>
+            </div>
+            <div class="settings-info">
+                <h4>Help</h4>
+                <p>Help center, contact us, privacy policy</p>
+            </div>
+        </div>
+
+        <div class="settings-item">
+            <div class="settings-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                </svg>
+            </div>
+            <div class="settings-info">
+                <h4>Storage and data</h4>
+                <p>Network usage, auto-download</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-footer">
+        <p>WhatsApp Clone v1.0</p>
+        <p>Built with Flask & Socket.IO</p>
+    </div>
+</div>
+{% endblock %}

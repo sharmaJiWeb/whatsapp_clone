@@ -1,0 +1,37 @@
+<!-- templates/login.html - Login page -->
+{% extends "base.html" %}
+
+{% block title %}Login - WhatsApp{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-box">
+        <img src="{{ url_for('static', filename='images/whatsapp-logo.png') }}" alt="WhatsApp" class="login-logo">
+        <h1>WhatsApp Web</h1>
+        <p class="login-subtitle">Sign in to continue</p>
+        
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+        
+        <form method="POST" class="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <select name="username" id="username" required>
+                    <option value="">Select a user</option>
+                    <option value="user1">Alice Johnson (user1)</option>
+                    <option value="user2">Bob Smith (user2)</option>
+                    <option value="user3">Charlie Brown (user3)</option>
+                    <option value="user4">Diana Prince (user4)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+        
+        <p class="login-info">
+            <strong>Demo Users:</strong><br>
+            Choose any user from the dropdown to test the application
+        </p>
+    </div>
+</div>
+{% endblock %}

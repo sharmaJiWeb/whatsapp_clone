@@ -1,0 +1,65 @@
+<!-- templates/calls.html - Call history page -->
+{% extends "base.html" %}
+
+{% block title %}Calls - WhatsApp{% endblock %}
+
+{% block content %}
+<div class="chat-list">
+    <div class="list-header">
+        <h2>Calls</h2>
+    </div>
+    
+    {% if calls %}
+        {% for call in calls %}
+        <div class="call-item">
+            <div class="avatar">
+                <div class="avatar-circle">{{ call.contact[0] }}</div>
+            </div>
+            <div class="call-info">
+                <div class="call-header">
+                    <h3 class="contact-name">{{ call.contact }}</h3>
+                    <button class="call-btn" onclick="initiateCall('{{ call.contact }}')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="call-details">
+                    {% if call.type == 'incoming' %}
+                    <span class="call-icon incoming">↓</span> Incoming
+                    {% elif call.type == 'outgoing' %}
+                    <span class="call-icon outgoing">↑</span> Outgoing
+                    {% else %}
+                    <span class="call-icon missed">✕</span> Missed
+                    {% endif %}
+                    <span class="call-time">{{ call.time }}, {{ call.date }}</span>
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="#8696a0">
+                <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+            </svg>
+            <p>No call history</p>
+            <small>Your call history will appear here</small>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Call Modal (for future WebRTC implementation) -->
+<div id="callModal" class="modal">
+    <div class="modal-content">
+        <h2 id="callingContact">Calling...</h2>
+        <p class="call-status">Connecting...</p>
+        <div class="call-actions">
+            <button class="btn-end-call" onclick="endCall()">End Call</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- JavaScript already loaded in base.html -->
+{% endblock %}

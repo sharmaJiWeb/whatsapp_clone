@@ -1,0 +1,59 @@
+<!-- templates/base.html - Base template for all pages -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WhatsApp{% endblock %}</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if current_user %}
+    <!-- Top Navigation Bar (WhatsApp-like) -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <img src="{{ url_for('static', filename='images/whatsapp-logo.png') }}" alt="WhatsApp" class="logo">
+            <span class="app-name">WhatsApp</span>
+        </div>
+        <div class="navbar-right">
+            <button class="menu-btn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <a href="{{ url_for('groups_page') }}">New Group</a>
+                <a href="{{ url_for('settings') }}">Settings</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tab Navigation (only show on main pages) -->
+    {% if show_tabs %}
+    <div class="tabs">
+        <a href="{{ url_for('chats') }}" class="tab {% if active_tab == 'chats' %}active{% endif %}">
+            Chats
+        </a>
+        <a href="{{ url_for('groups_page') }}" class="tab {% if active_tab == 'groups' %}active{% endif %}">
+            Groups
+        </a>
+        <a href="{{ url_for('calls') }}" class="tab {% if active_tab == 'calls' %}active{% endif %}">
+            Calls
+        </a>
+    </div>
+    {% endif %}
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Base JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

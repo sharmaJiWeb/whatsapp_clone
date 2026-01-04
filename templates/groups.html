@@ -1,0 +1,46 @@
+<!-- templates/groups.html - List of groups -->
+{% extends "base.html" %}
+
+{% block title %}Groups - WhatsApp{% endblock %}
+
+{% block content %}
+<div class="chat-list">
+    <div class="list-header">
+        <h2>Groups</h2>
+    </div>
+    
+    {% if groups %}
+        {% for group_id, group_data in groups.items() %}
+        <a href="{{ url_for('group_chat', group_id=group_id) }}" class="chat-item">
+            <div class="avatar">
+                <div class="avatar-circle group-avatar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <h3 class="contact-name">{{ group_data.name }}</h3>
+                    <span class="last-message-time">Now</span>
+                </div>
+                <p class="last-message">{{ group_data.members|length }} members</p>
+            </div>
+        </a>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <p>No groups available</p>
+            <small>Create a new group to get started</small>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Mark this page's tab as active
+    const groupTab = document.querySelector('a[href="{{ url_for("groups_page") }}"]');
+    if (groupTab) groupTab.classList.add('active');
+</script>
+{% endblock %}

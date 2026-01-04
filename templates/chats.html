@@ -1,0 +1,50 @@
+<!-- templates/chats.html - List of users for one-to-one chat -->
+{% extends "base.html" %}
+
+{% block title %}Chats - WhatsApp{% endblock %}
+
+{% block content %}
+<div class="chat-list">
+    <div class="list-header">
+        <h2>Chats</h2>
+    </div>
+    
+    {% if users %}
+        {% for user_id, user_data in users.items() %}
+        <a href="{{ url_for('chat', user_id=user_id) }}" class="chat-item">
+            <div class="avatar">
+                <div class="avatar-circle">{{ user_data.name[0] }}</div>
+                {% if user_data.status == 'online' %}
+                <span class="status-dot online"></span>
+                {% endif %}
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <h3 class="contact-name">{{ user_data.name }}</h3>
+                    <span class="last-message-time">Now</span>
+                </div>
+                <p class="last-message">
+                    {% if user_data.status == 'online' %}
+                    <span class="status-online">Online</span>
+                    {% else %}
+                    <span class="status-offline">Offline</span>
+                    {% endif %}
+                </p>
+            </div>
+        </a>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <p>No users available</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Mark this page's tab as active
+    const chatTab = document.querySelector('a[href="{{ url_for("chats") }}"]');
+    if (chatTab) chatTab.classList.add('active');
+</script>
+{% endblock %}

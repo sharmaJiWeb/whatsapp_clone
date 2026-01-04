@@ -1,0 +1,47 @@
+<!-- templates/chat.html - One-to-one chat page -->
+{% extends "base.html" %}
+
+{% block title %}Chat with {{ contact.name }} - WhatsApp{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <!-- Chat Header -->
+    <div class="chat-header">
+        <a href="{{ url_for('chats') }}" class="back-btn">←</a>
+        <div class="avatar-small">
+            <div class="avatar-circle">{{ contact.name[0] }}</div>
+        </div>
+        <div class="header-info">
+            <h3>{{ contact.name }}</h3>
+            <p class="status">{{ contact.status }}</p>
+        </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="messages-area" id="messagesArea">
+        {% for msg in messages %}
+        <div class="message {% if msg.sender == current_user %}sent{% else %}received{% endif %}">
+            <div class="message-bubble">
+                <p>{{ msg.message }}</p>
+                <span class="message-time">{{ msg.timestamp }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Message Input -->
+    <div class="message-input">
+        <input type="text" id="messageText" placeholder="Type a message" onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()" class="send-btn">Send</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+    // Set data attributes for chat manager
+    document.body.setAttribute('data-current-user', '{{ current_user }}');
+    document.body.setAttribute('data-contact-id', '{{ contact_id }}');
+</script>
+{% endblock %}
